@@ -21,6 +21,10 @@ objc2-foundation = "0.3.2"
 [target.'cfg(target_os = "linux")'.dependencies]
 hidapi = { version = "2.6.7", default-features = false, features = ["linux-native-basic-udev"] }
 
+# Pure-Rust backend on Windows too (no C toolchain quirks).
+[target.'cfg(windows)'.dependencies]
+hidapi = { version = "2.6.7", default-features = false, features = ["windows-native"] }
+
 [profile.release]
 lto = true
 strip = true

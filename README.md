@@ -11,10 +11,41 @@ factory defaults, and flash `.sfw` firmware (used to switch servo modes).
 The protocol was reverse-engineered from the official v1.0.5 software; see
 [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
+## Download
+
+Prebuilt binaries are on the [Releases](https://github.com/MostlyOperational18119/openaxon/releases) page:
+
+| File | Contents |
+|------|----------|
+| `OpenAxon-…-macos.zip` | macOS app (Apple Silicon + Intel) |
+| `openaxon-…-macos-universal.tar.gz` | macOS command-line tool |
+| `openaxon-…-linux-x86_64.tar.gz`, `…-linux-aarch64.tar.gz` | Linux command-line tool (static, runs on any distro) + udev rule |
+| `openaxon-…-windows-x86_64.zip` | Windows command-line tool (Intel/AMD) |
+| `openaxon-…-windows-arm64.zip` | Windows command-line tool (ARM, e.g. Snapdragon X) |
+
+The macOS app isn't notarized, so the first time you open it, macOS will say it
+can't verify the developer. Right-click the app and choose **Open**, or run
+`xattr -dr com.apple.quarantine OpenAxon.app`.
+
+## Releasing
+
+Bump `version` in `Cargo.toml`, commit, then tag and push:
+
+```sh
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+The [release workflow](.github/workflows/release.yml) builds every platform,
+runs the tests, and publishes a GitHub release with the files above and
+`SHA256SUMS.txt`. The tag must match the `Cargo.toml` version. To build without
+publishing, run the workflow manually from the Actions tab; the builds are
+attached to that run as artifacts.
+
 ## Build
 
 ```sh
 cargo build --release        # → target/release/openaxon
+scripts/bundle-macos.sh target/release/openaxon .   # macOS: → ./OpenAxon.app
 ```
 
 No C libraries are needed on Linux; the pure-Rust hidraw backend is used. To let
